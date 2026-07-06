@@ -26,6 +26,9 @@ class PID extends Segment implements SegmentInterface
         $counterA = 0;
         $counter = 0;
         foreach ($msg->patient->ids as $k => $id) {
+            if($id->authority=="NLMINBIZA" and in_array($id->id,['999999999','000000000']) ){ //geen ongeldige BSNnr's opnemen in bericht
+                continue;
+            }
             if ($id->alternative) {
                 $this->setData($id->id, 4, $counterA);
                 $this->setData($id->authority, 4, $counterA, 3);
