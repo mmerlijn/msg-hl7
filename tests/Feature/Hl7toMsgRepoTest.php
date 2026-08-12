@@ -141,7 +141,7 @@ OBR|2|ZP100120391||TIJD^TIJD^99zdl|||||||O|||||01026698^Willemse^M.^^^^^^VEKTIS"
                         ),
                         observations: [
                             new \mmerlijn\msgRepo\Observation(
-                                value: "perimenopauzaal frequent vaginaal BV\n aanw voor myomen? overige afw? normale endometriumdikte?",
+                                value: "perimenopauzaal frequent vaginaal BV\naanw voor myomen? overige afw? normale endometriumdikte?",
                                 test: new \mmerlijn\msgRepo\TestCode(
                                     code: "REDE",
                                     value: "Reden van aanvraag",
@@ -184,10 +184,10 @@ it('can read zorgdomein v3 input', function ($hl7data, Msg $expected) {
         ->and($msgRepo->order->requests[1]->test->code)->toBe($expected->order->requests[1]->test->code)
         ->and($msgRepo->order->requests[1]->id)->toBe($expected->order->requests[1]->id)
         ->and($msgRepo->order->requests[1]->observations[0]->test->code)->toBe($expected->order->requests[1]->observations[0]->test->code)
-        ->and($msgRepo->order->requests[1]->specimens[0]->test->code)->toBe($expected->order->requests[1]->specimens[0]->test->code)
+        ->and($msgRepo->order->requests[1]->specimens[0]->container->code)->toBe($expected->order->requests[1]->specimens[0]->container->code)
         ->and($msgRepo->order->requests[1]->specimens[0]->container->value)->toBe($expected->order->requests[1]->specimens[0]->container->value)
         ->and($msgRepo->order->requests[2]->id)->toBe($expected->order->requests[2]->id)
-        ->and($msgRepo->order->requests[2]->specimens[0]->test->code)->toBe($expected->order->requests[2]->specimens[0]->test->code)
+        ->and($msgRepo->order->requests[2]->specimens[0]->container->code)->toBe($expected->order->requests[2]->specimens[0]->container->code)
         ->and($msgRepo->order->requests[3]->id)->toBe($expected->order->requests[3]->id)
         ->and($msgRepo->order->requests[3]->observations[0]->test->code)->toBe($expected->order->requests[3]->observations[0]->test->code)
     ->and($msgRepo->order->requester->name->own_lastname)->toBe($expected->order->requester->name->own_lastname);

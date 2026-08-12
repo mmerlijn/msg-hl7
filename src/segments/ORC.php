@@ -125,7 +125,11 @@ class ORC extends Segment implements SegmentInterface
     {
         //order controle
         $this->setData($msg->order->control->getHl7(), 1);
-        $this->setData($msg->order->requests[$nr]?->id ?: $msg->order->request_nr, 2);
+        if(isset($msg->order->requests[$nr])){
+            $this->setData($msg->order->requests[$nr]->id ?: $msg->order->request_nr, 2);
+        }else{
+            $this->setData($msg->order->request_nr??'', 2);
+        }
         //requestnr
         $this->setData($msg->order->request_nr, 2);
         $this->setData($msg->order->request_nr, 4);

@@ -325,7 +325,7 @@ class Hl7
 
             // The first segment should be the control segment
             if (!preg_match('/^(MSH)+(.)(.)(.)(.)(.)(.)/', $this->msg, $matches)) {
-                throw new \Exception('MSH header is not valid expect MSH|^~\&| or something like that got ' . substr($this->msg, 0, 9));
+                throw new \Exception("MSH header is not valid expect MSH|^~\&| or something like that got '" . substr($this->msg, 0, 9)."'");
             }
             //set the encoding
             Encoding::setSeparator($matches);

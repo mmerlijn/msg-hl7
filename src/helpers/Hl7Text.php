@@ -38,6 +38,13 @@ class Hl7Text
 
     public function decode(): string
     {
+
+        //Vervangen van U+0130 door İ en U+0131 door ı etc. zodat de tekens leesbaar worden
+        // 1. Vervang eerst de tekstcode door het echte Unicode-karakter
+        $this->data = preg_replace_callback('/U\+([0-9A-Fa-f]{4})/', function ($matches) {
+            return mb_chr(hexdec($matches[1]), 'UTF-8');
+        }, $this->data);
+
         $this->data = preg_replace('/\\\E\\\/', '/\\\/', $this->data); //backslash
         $this->data = preg_replace( '/\r/',PHP_EOL, $this->data); //carriage return
         $this->data = preg_replace('/\\\F\\\/', '|', $this->data); //field separator |

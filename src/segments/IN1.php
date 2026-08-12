@@ -25,14 +25,15 @@ class IN1 extends Segment implements SegmentInterface
     {
         $this->setData("1", 1);
         $this->setData("null", 2, 0, 1);
-        if ($msg->patient->insurance) {
+        if ($msg->patient->insurance->policy_nr) {
             $this->setData($msg->patient->insurance->policy_nr, 36);
             $this->setData($msg->patient->insurance->company_name, 4);
-            if ($msg->patient->insurance->uzovi) {
-                $this->setData("UZOVI", 3, 0, 4);
-                $this->setData("VEKTIS", 3, 0, 3);
-                $this->setData($msg->patient->insurance->uzovi, 3);
-            }
+
+        }
+        if ($msg->patient->insurance->uzovi) {
+            $this->setData("UZOVI", 3, 0, 4);
+            $this->setData("VEKTIS", 3, 0, 3);
+            $this->setData($msg->patient->insurance->uzovi, 3);
         }
         $this->msgSegmentSetter($msg);
         return $this;

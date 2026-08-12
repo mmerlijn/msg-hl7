@@ -97,14 +97,16 @@ class OBR extends Segment implements SegmentInterface
     public function setRequest(Msg $msg, int $request_key): self
     {
         $this->setData($request_key + 1, 1);
-        $this->setData($msg->order->requests[$request_key]->id ?: $msg->order->request_nr, 2);
+        if(isset($msg->order->requests[$request_key])) {
+            $this->setData($msg->order->requests[$request_key]->id ?: $msg->order->request_nr, 2);
+            $this->setData($msg->order->requests[$request_key]->test->code, 4);
+            $this->setData($msg->order->requests[$request_key]->test->value, 4, 0, 1);
+            $this->setData($msg->order->requests[$request_key]->test->source ?: $msg->default_source, 4, 0, 2);
+            $this->setData($msg->order->requests[$request_key]->test->a_code, 4, 0, 3);
+            $this->setData($msg->order->requests[$request_key]->test->a_value, 4, 0, 4);
+            $this->setData($msg->order->requests[$request_key]->test->a_source, 4, 0, 5);
+        }
 
-        $this->setData($msg->order->requests[$request_key]->test->code, 4);
-        $this->setData($msg->order->requests[$request_key]->test->value, 4, 0, 1);
-        $this->setData($msg->order->requests[$request_key]->test->source ?: $msg->default_source, 4, 0, 2);
-        $this->setData($msg->order->requests[$request_key]->test->a_code, 4, 0, 3);
-        $this->setData($msg->order->requests[$request_key]->test->a_value, 4, 0, 4);
-        $this->setData($msg->order->requests[$request_key]->test->a_source, 4, 0, 5);
         //priority
         if ($msg->order->priority !== null) {
             $this->setData($msg->order->priority ? "A" : "R", 5);
@@ -120,7 +122,7 @@ class OBR extends Segment implements SegmentInterface
         $this->setData($msg->order->requester->name->initials, 16, 0, 2);
         $this->setData($msg->order->requester->source, 16, 0, 8);
 
-        if ($msg->order->requests[$request_key]->other_test->value) {
+        if (isset($msg->order->requests[$request_key]) and $msg->order->requests[$request_key]->other_test->value) {
             $this->setData($msg->order->requests[$request_key]->other_test->code, 15);
             $this->setData($msg->order->requests[$request_key]->other_test->value, 15, 0, 0, 1);
             $this->setData($msg->order->requests[$request_key]->other_test->source ?: $msg->default_source, 15, 0, 0, 2);

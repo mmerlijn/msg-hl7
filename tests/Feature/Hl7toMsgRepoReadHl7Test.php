@@ -31,7 +31,7 @@ it('Read HL7', function (string $dataset, Msg $expected) {
         ->and($msgRepo->order->requests[0]->observations[0]->test->code)->toBe($expected->order->requests[0]->observations[0]->test->code)
         ->and($msgRepo->order->requests[0]->observations[0]->value)->toBe($expected->order->requests[0]->observations[0]->value)
         ->and($msgRepo->order->requests[1]->test->code)->toBe($expected->order->requests[1]->test->code)
-        ->and($msgRepo->order->requests[1]->specimens[0]->test->code)->toBe($expected->order->requests[1]->specimens[0]->test->code)
+        ->and($msgRepo->order->requests[1]->specimens[0]->container->code)->toBe($expected->order->requests[1]->specimens[0]->container->code)
         ->and($msgRepo->order->requests[1]->specimens[0]->container->value)->toBe($expected->order->requests[1]->specimens[0]->container->value)
         ->and($msgRepo->order->requests[1]->id)->toBe($expected->order->requests[1]->id)
         ->and($msgRepo->getSegment("PID.1"))->toBe('1');

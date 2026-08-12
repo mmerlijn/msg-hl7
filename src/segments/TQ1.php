@@ -55,10 +55,10 @@ class TQ1 extends Segment implements SegmentInterface
             $this->setDate($msg->order->end_date, 8); //tq8.1
         }
         //priority
-        if ($msg->order->requests[$request_key]->priority or $msg->order->priority) {
+        if (isset($msg->order->requests[$request_key]) and ($msg->order->requests[$request_key]->priority or $msg->order->priority)) {
             $this->setData("A", 9);
             $this->setData("ASAP", 9,0,1);
-        }elseif($msg->order->requests[$request_key]->cito or $msg->order->cito){
+        }elseif(isset($msg->order->requests[$request_key]) and ($msg->order->requests[$request_key]->cito or $msg->order->cito)){
             $this->setData("C", 9);
             $this->setData("Callback", 9, 0, 1);
         } else {

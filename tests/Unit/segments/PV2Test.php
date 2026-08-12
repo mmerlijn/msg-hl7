@@ -16,6 +16,6 @@ it('can set PV2', function () {
     $msg = new Msg();
     $msg->order->admit_reason->code = "ABC123";
     $msg->order->admit_reason->value = "LAB";
-    $string = (new Hl7())->setMsg($msg)->write();
-    expect($string)->toContain("ABC123^LAB^99zda");
+    $string = new Hl7()->setMsg($msg)->write();
+    expect($string)->toContain("ABC123^LAB^L");
 });

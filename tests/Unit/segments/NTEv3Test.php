@@ -7,7 +7,7 @@ use mmerlijn\msgRepo\TestCode;
 it('can read NTE', function (string $hl7, Msg $expectedRepo) {
     $hl7 = new Hl7($hl7);
     $msg = $hl7->getMsg(new Msg());
-    expect($msg->msg->comments[0]->text)->toBe($expectedRepo->msg->comments[0]->text);
+    expect($msg->comments[0]->text)->toBe($expectedRepo->comments[0]->text);
 })->with([
     ["MSH|^~\&|ZorgDomein||Labtrain|SALT|20251112125133+0100||OML^O21^OML_O21|d0a06274854e4824a8a4|P|2.5.1|||||NLD|8859/1
 NTE|1|P|Laboratorium|ZD_CLUSTER_NAME^ZorgDomein clusternaam^L

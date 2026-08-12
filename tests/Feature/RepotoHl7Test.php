@@ -20,7 +20,6 @@ use mmerlijn\msgRepo\Observation;
 use mmerlijn\msgRepo\Patient;
 use mmerlijn\msgRepo\Phone;
 use mmerlijn\msgRepo\Request;
-use mmerlijn\msgRepo\Result;
 use mmerlijn\msgRepo\TestCode;
 
 
@@ -58,7 +57,7 @@ it('create hl7', function () {
         bsn: '123456782',
         address: new Address(postcode: '1000CC', city: 'Amsterdam', street: 'Schoonstraat', building: '38a'),
         phones: [new Phone(number: '0612345678')],
-        insurance: new Insurance(uzovi: '123', policy_nr: '123456789'),
+        insurance: new Insurance(uzovi: '1234', policy_nr: '123456789'),
         last_requester: "Groot, A. de",
         email: 'test@mail.com'
     ));
@@ -71,7 +70,7 @@ it('create hl7', function () {
         $hl7->setDatetimeFormat("YmdHis")
             ->setRepeatORC()
             ->setMsg($repo)
-            ->addSegment((new Z03())->setData( 'ABC', 1))
+            ->addSegment(new Z03()->setData( 'ABC', 1))
             ->setUseSegments(["MSH", "PID", "PV1", "PV2", "IN1", "ORC", "OBR", "OBX","Z03"]);
     } catch (Exception $e) {
         dd($e);
@@ -83,7 +82,7 @@ it('create hl7', function () {
             'PID|1||123456782^^^NLMINBIZA^NNNLD~1234^^^ZorgDomein^VN||de Groot&de&Groot^A^^^^^L||20000101|M|||Schoonstraat 38 a&Schoonstraat&38^a^Amsterdam^^1000CC^NL||06 1234 5678^PRN^CP~^NET^Internet^test@mail.com||||||||||||||||||Y|NNNLD' . chr(13) .
             'PV1|1|O||^Test|||||||||||||||||||||||||||||||||||||||||||||||V' . chr(13) .
             'PV2|||LABEDG001^laboratorium^99zda' . chr(13) .
-            'IN1|1|^null|123^^^VEKTIS^UZOVI|||||||||||||||||||||||||||||||||123456789' . chr(13) .
+            'IN1|1|^null|1234^^^VEKTIS^UZOVI|||||||||||||||||||||||||||||||||123456789' . chr(13) .
             'ORC|NW|AB123||AB123|||^^^^^R||20231211110000|||12345678^de Groot^A^^^^^^VEKTIS' . chr(13) .
             'OBR|1|AB123||TST^Testname^SRC|R|||||||||||12345678^de Groot^A^^^^^^VEKTIS' . chr(13) .
             'OBX|1|ST|TST^Testname^SRC||123||||||F' . chr(13) .

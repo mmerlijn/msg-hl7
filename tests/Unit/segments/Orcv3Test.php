@@ -130,7 +130,9 @@ ORC|NW|FUYTQNZRGA2DSNZZG4||ZD195380615|||^^^^^R||20260312152645+0100|^van der Pi
 it('can write ORC', function (\mmerlijn\msgRepo\Msg $msg, string $expectedPid) {
 
     $orc = new \mmerlijn\msgHl7\segments\ORC();
+    $orc->setDatetimeFormat('YmdHis');
     $orc->setMsg($msg);
+
     $string = $orc->write();
 
     expect($string)->toBe($expectedPid);
@@ -180,7 +182,7 @@ it('can write ORC', function (\mmerlijn\msgRepo\Msg $msg, string $expectedPid) {
 
             )
         ),
-        "ORC|NW|ZP100120392||ZP100120392|||^^^".\Carbon\Carbon::now()->startOfDay()->format('YmdHisO')."^^R||20251112125346+0100|01123456^Blank^MA^^^^^^VEKTIS||01123456^Blank^MA^^^^^^VEKTIS|^^^SALT&50009046^^^^^SALT||||50009046^SALT^VEKTIS||||SALT^^50009046^^^VEKTIS|Molenwerf 11&Molenwerf&11^^Koog Aan De Zaan^^1541WR^NL|088 9100 100^WPN^PH"
+        "ORC|NW|ZP100120392||ZP100120392|||^^^".\Carbon\Carbon::now()->startOfDay()->format('YmdHis')."^^R||20251112125346|01123456^Blank^MA^^^^^^VEKTIS||01123456^Blank^MA^^^^^^VEKTIS|^^^SALT&50009046^^^^^SALT||||50009046^SALT^VEKTIS||||SALT^^50009046^^^VEKTIS|Molenwerf 11&Molenwerf&11^^Koog Aan De Zaan^^1541WR^NL|088 9100 100^WPN^PH"
     ],
 ]);
 
