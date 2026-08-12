@@ -5,7 +5,7 @@ use mmerlijn\msgHl7\Hl7;
 
 it('test me', function () {
     $hl7="MSH|^~\&|ZorgDomein||OrderModule||20260730112635+0200||ORM^O01^ORM_O01|d087c29ae8de4728b47b|P|2.4|||||NLD|8859/1
-PID|1||550121304^^^NLMINBIZA^NNNLD~ZD205962926^^^ZorgDomein^VN||U+0130mece&&U+0130mece^M^^^^^L||19660313|M|||Commandeursstraat 41&Commandeursstraat&41^^Zaandam^^1505CV^NL^M||0686483294^ORN^CP~^NET^Internet^mimece2021@gmail.com||||||||||||||||||Y|NNNLD
+PID|1||550121304^^^NLMINBIZA^NNNLD~ZD205962926^^^ZorgDomein^VN||İmece&&İmece^M^^^^^L||19660313|M|||Commandeursstraat 41&Commandeursstraat&41^^Zaandam^^1505CV^NL^M||0686483294^ORN^CP~^NET^Internet^mimece2021@gmail.com||||||||||||||||||Y|NNNLD
 PV1|1|O|||||||||||||||||||||||||||||||||||||||||||||||||V
 PV2|||BEEEDG021^Rust-ECG^99zda
 IN1|1|^null|0101^^^VEKTIS^UZOVI|Univé Zorg||||||||||||||||||||||||||||||||8111757400
@@ -27,16 +27,9 @@ OBR|3|ZD205962926||TIJD^TIJD^99zdl|||||||O|||||01105410^Odabas^A^^^^^^VEKTIS
     $msgRepo = $hl7O->getMsg();
     //dd($msgRepo->patient->name->own_lastname);
     $string = $msgRepo->patient->name->own_lastname; // Bevat U+0130
-    // 1. Vervang eerst de tekstcode door het echte Unicode-karakter
-    $unicode_tekst = preg_replace_callback('/U\+([0-9A-Fa-f]{4})/', function ($matches) {
-        return mb_chr(hexdec($matches[1]), 'UTF-8');
-    }, $string);
 
-    // 2. Maak het karakter plat (İ wordt I)
-    $normalized = normalizer_normalize($unicode_tekst, Normalizer::FORM_D);
-    $leesbaar = preg_replace('/[\x{0300}-\x{036f}]/u', '', $normalized);
 
-    dd( $leesbaar); //
+    dd( $hl7O->setMsg($msgRepo)->write()); //
 
 
 });

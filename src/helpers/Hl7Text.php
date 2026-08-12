@@ -14,6 +14,7 @@ class Hl7Text
 
     public function encode(): string
     {
+
         if (!is_array($this->data)) {
             $this->data = [$this->data];
         }
@@ -24,6 +25,11 @@ class Hl7Text
             $item = preg_replace('/~/', '\\R\\', $item); //repetition separator ~
             $item = preg_replace('/\^/', '\\S\\', $item); //component separator ^
             $item = preg_replace('/&/', '\\T\\', $item); //subcomponent separator &
+
+            // 2. Maak het karakter plat (İ wordt I)
+            $item = preg_replace('/[\x{0300}-\x{036f}]/u', '', normalizer_normalize($item, \Normalizer::FORM_D));
+
+
             return preg_replace('/\r\n|\r|\n/', '\\.br\\', $item);
         }, $this->data);
         $this->data = implode("\\.br\\", $this->data);
