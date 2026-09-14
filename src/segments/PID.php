@@ -68,8 +68,17 @@ class PID extends Segment implements SegmentInterface
         $this->setData($msg->patient->address->city, 11, 0, 2);
         $this->setData($msg->patient->address->postcode, 11, 0, 4);
         $this->setData($msg->patient->address->country ?: "NL", 11, 0, 5);
-        $this->setData($msg->patient->address->type?->value, 11, 0, 6);
-
+        $this->setData($msg->patient->address->type?->value?:'M', 11, 0, 6);
+        if($msg->patient->address2){
+            $this->setData($msg->patient->address2->street . " " . $msg->patient->address2->building, 11, 1);
+            $this->setData($msg->patient->address2->street, 11, 1, 0, 1);
+            $this->setData($msg->patient->address2->building_nr, 11, 1, 0, 2);
+            $this->setData($msg->patient->address2->building_addition, 11, 1, 1);
+            $this->setData($msg->patient->address2->city, 11, 1, 2);
+            $this->setData($msg->patient->address2->postcode, 11, 1, 4);
+            $this->setData($msg->patient->address2->country ?: "NL", 11, 1, 5);
+            $this->setData($msg->patient->address2->type?->value?:"H", 11, 1, 6);
+        }
         //set telephone
         foreach ($msg->patient->phones as $k => $phone) {
             $this->setData($phone, 13, $k);
