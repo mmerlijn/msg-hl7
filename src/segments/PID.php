@@ -77,7 +77,7 @@ class PID extends Segment implements SegmentInterface
             $this->setData($msg->patient->address2->city, 11, 1, 2);
             $this->setData($msg->patient->address2->postcode, 11, 1, 4);
             $this->setData($msg->patient->address2->country ?: "NL", 11, 1, 5);
-            $this->setData($msg->patient->address2->type?->value?:"H", 11, 1, 6);
+            $this->setData($msg->patient->address2->type?->value?:"C", 11, 1, 6); //current address
         }
         //set telephone
         foreach ($msg->patient->phones as $k => $phone) {
@@ -183,14 +183,18 @@ class PID extends Segment implements SegmentInterface
         }
         //second address
         if (isset($this->data[11][1])) {
-            $msg->patient->setAddress2(new Address(
-                postcode: $this->getData(11, 1, 4),
-                city: $this->getData(11, 1, 2),
-                street: $this->getData(11, 1, 0, 1),
-                building: $this->getData(11, 1, 0, 2) . $this->getData(11, 1, 1),
-                country: $this->getData(11, 1, 5),
-                type: AddressTypeEnum::set($this->getData(11, 1, 6)),
-            ));
+            if($this->getData(11, 1, 4) != $this->getData(11, 0, 4) or
+                $this->getData(11, 1, 0, 2) != $this->getData(11, 1, 0, 2)
+            ) {
+                $msg->patient->setAddress2(new Address(
+                    postcode: $this->getData(11, 1, 4),
+                    city: $this->getData(11, 1, 2),
+                    street: $this->getData(11, 1, 0, 1),
+                    building: $this->getData(11, 1, 0, 2) . $this->getData(11, 1, 1),
+                    country: $this->getData(11, 1, 5),
+                    type: AddressTypeEnum::set($this->getData(11, 1, 6)),
+                ));
+            }
         }
         //get phone
         if (isset($this->data[13])) {
