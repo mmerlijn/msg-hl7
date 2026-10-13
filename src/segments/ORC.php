@@ -28,6 +28,7 @@ class ORC extends Segment implements SegmentInterface
         //requestnr
         $msg->order->addRequest(new Request(
             id: $this->getData(2),
+            control: OrderControlEnum::set($this->getData(1)),
         ));
         if (!$msg->order->request_nr) {
             $msg->order->request_nr = $this->getData(4);
@@ -123,11 +124,11 @@ class ORC extends Segment implements SegmentInterface
 
     public function setOrder(Msg $msg, int $nr = 0): self
     {
-        //order controle
-        $this->setData($msg->order->control->getHl7(), 1);
         if(isset($msg->order->requests[$nr])){
+            $this->setData($msg->order->requests[$nr]->control->getHl7(), 1);
             $this->setData($msg->order->requests[$nr]->id ?: $msg->order->request_nr, 2);
         }else{
+            $this->setData($msg->order->control->getHl7(), 1);
             $this->setData($msg->order->request_nr??'', 2);
         }
         //requestnr
