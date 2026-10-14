@@ -82,16 +82,16 @@
         },
         {
             "name": "mmerlijn/msg-repo",
-            "version": "v4.0",
+            "version": "v4.0.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/mmerlijn/msg-repo.git",
-                "reference": "497c76dc67b3dc34932682c451fbd663c760a335"
+                "reference": "fb20fc223a77e601c50d3585cd4a2c110e22f0ca"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/mmerlijn/msg-repo/zipball/497c76dc67b3dc34932682c451fbd663c760a335",
-                "reference": "497c76dc67b3dc34932682c451fbd663c760a335",
+                "url": "https://api.github.com/repos/mmerlijn/msg-repo/zipball/fb20fc223a77e601c50d3585cd4a2c110e22f0ca",
+                "reference": "fb20fc223a77e601c50d3585cd4a2c110e22f0ca",
                 "shasum": ""
             },
             "require": {
@@ -126,9 +126,9 @@
             "description": "Dutch healthcare read/write edifact to/from repository",
             "support": {
                 "issues": "https://github.com/mmerlijn/msg-repo/issues",
-                "source": "https://github.com/mmerlijn/msg-repo/tree/v4.0"
+                "source": "https://github.com/mmerlijn/msg-repo/tree/v4.0.1"
             },
-            "time": "2026-10-13T08:55:27+00:00"
+            "time": "2026-10-14T06:55:31+00:00"
         },
         {
             "name": "nesbot/carbon",

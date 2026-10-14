@@ -124,7 +124,7 @@ it('can write patient details', function (\mmerlijn\msgRepo\Patient $patient, st
             ],
             email: "demo@zorgdomein.nl"
         )),
-        "PID|1||800112345^^^NLMINBIZA^NNNLD~1234^^^SALT^VN~ZD800112345^^^ZorgDomein^VN||de Jansen - van Pieters&van&Pieters&de&Jansen^J^D^^^^L||19850715|M|||Kerkstraat 12 a&Kerkstraat&12^a^Utrecht^^1234AB^NL||06 9876 5432^PRN^CP~^NET^Internet^demo@zorgdomein.nl||||||||||||||||||Y|NNNLD"
+        "PID|1||800112345^^^NLMINBIZA^NNNLD~1234^^^SALT^VN~ZD800112345^^^ZorgDomein^VN||de Jansen - van Pieters&van&Pieters&de&Jansen^J^D^^^^L||19850715|M|||Kerkstraat 12 a&Kerkstraat&12^a^Utrecht^^1234AB^NL^M||06 9876 5432^PRN^CP~^NET^Internet^demo@zorgdomein.nl||||||||||||||||||Y|NNNLD"
     ], [
             fn() => (new \mmerlijn\msgRepo\Patient(
                 sex: \mmerlijn\msgRepo\Enums\PatientSexEnum::MALE,
@@ -166,7 +166,7 @@ it('can write patient details', function (\mmerlijn\msgRepo\Patient $patient, st
                 ],
                 email: "demo@zorgdomein.nl"
             )),
-            "PID|1||1234^^^SALT^VN~800112345^^^NLMINBIZA^NNNLD~ZD800112345^^^ZorgDomein^VN||de Jansen - van Pieters&van&Pieters&de&Jansen^J^D^^^^L||19850715|M|||Kerkstraat 12 a&Kerkstraat&12^a^Utrecht^^1234AB^NL||06 9876 5432^PRN^CP~^NET^Internet^demo@zorgdomein.nl||||||||||||||||||Y|NNNLD",
+            "PID|1||1234^^^SALT^VN~800112345^^^NLMINBIZA^NNNLD~ZD800112345^^^ZorgDomein^VN||de Jansen - van Pieters&van&Pieters&de&Jansen^J^D^^^^L||19850715|M|||Kerkstraat 12 a&Kerkstraat&12^a^Utrecht^^1234AB^NL^M||06 9876 5432^PRN^CP~^NET^Internet^demo@zorgdomein.nl||||||||||||||||||Y|NNNLD",
         true
         ], // 999.999.999 bsn wordt niet opgenomen in de HL7
      [
@@ -210,13 +210,13 @@ it('can write patient details', function (\mmerlijn\msgRepo\Patient $patient, st
             ],
             email: "demo@zorgdomein.nl"
         )),
-        "PID|1||1234^^^SALT^VN~ZD800112345^^^ZorgDomein^VN||de Jansen - van Pieters&van&Pieters&de&Jansen^J^D^^^^L||19850715|M|||Kerkstraat 12 a&Kerkstraat&12^a^Utrecht^^1234AB^NL||06 9876 5432^PRN^CP~^NET^Internet^demo@zorgdomein.nl||||||||||||||||||Y|NNNLD",
+        "PID|1||1234^^^SALT^VN~ZD800112345^^^ZorgDomein^VN||de Jansen - van Pieters&van&Pieters&de&Jansen^J^D^^^^L||19850715|M|||Kerkstraat 12 a&Kerkstraat&12^a^Utrecht^^1234AB^NL^M||06 9876 5432^PRN^CP~^NET^Internet^demo@zorgdomein.nl||||||||||||||||||Y|NNNLD",
         true
     ]
 ]);
 
 it('only reads valid email',function(){
-    $pid = "MSH|^~\&|ZorgDomein".chr(13)."PID|1||800112345^^^NLMINBIZA^NNNLD~ZD800112345^^^ZorgDomein^VN||de Jansen - van Pieters&van&Pieters&de&Jansen^J^D^^^^L||19850715|M|||Kerkstraat 12 a&Kerkstraat&12^a^Utrecht^^1234AB^NL||06 9876 5432^PRN^CP~^NET^Internet^not_valid||||||||||||||||||Y|NNNLD";
+    $pid = "MSH|^~\&|ZorgDomein".chr(13)."PID|1||800112345^^^NLMINBIZA^NNNLD~ZD800112345^^^ZorgDomein^VN||de Jansen - van Pieters&van&Pieters&de&Jansen^J^D^^^^L||19850715|M|||Kerkstraat 12 a&Kerkstraat&12^a^Utrecht^^1234AB^NL^M||06 9876 5432^PRN^CP~^NET^Internet^not_valid||||||||||||||||||Y|NNNLD";
     $hl7v3 = new \mmerlijn\msgHl7\Hl7($pid);
     $msgRepo = $hl7v3->getMsg(new Msg());
     expect($msgRepo->patient->email)->toBeNull();

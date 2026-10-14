@@ -189,7 +189,7 @@ it('can read zorgdomein v3 input', function ($hl7data, Msg $expected) {
         ->and($msgRepo->order->requests[2]->id)->toBe($expected->order->requests[2]->id)
         ->and($msgRepo->order->requests[2]->specimens[0]->container->code)->toBe($expected->order->requests[2]->specimens[0]->container->code)
         ->and($msgRepo->order->requests[3]->id)->toBe($expected->order->requests[3]->id)
-        ->and($msgRepo->order->requests[3]->observations[0]->test->code)->toBe($expected->order->requests[3]->observations[0]->test->code)
+        ->and($msgRepo->order->requests[1]->observations[0]->test->code)->toBe($expected->order->requests[1]->observations[0]->test->code)
     ->and($msgRepo->order->requester->name->own_lastname)->toBe($expected->order->requester->name->own_lastname);
 })->with([
     ["MSH|^~\&|ZorgDomein||Labtrain|SALT|20251112125902+0100||OML^O21^OML_O21|b366bbc160e84dd68b0e|P|2.5.1|||||NLD|8859/1

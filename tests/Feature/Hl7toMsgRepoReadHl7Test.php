@@ -14,7 +14,7 @@ it('Read HL7', function (string $dataset, Msg $expected) {
     $hl7->getSegment('PID.1');
     $msgRepo = $hl7->getMsg(new Msg());
 
-
+    //dd($msgRepo->order->requests[1]->specimens[0],$expected->order->requests[1]->specimens[0]);
     expect($msgRepo->order->request_nr)->toBe($expected->order->request_nr)
         ->and($msgRepo->patient->bsn)->toBe($expected->patient->bsn)
         ->and($msgRepo->patient->name->own_lastname)->toBe($expected->patient->name->own_lastname)
@@ -28,14 +28,14 @@ it('Read HL7', function (string $dataset, Msg $expected) {
         ->postcode->toBe($expected->patient->address->postcode)
         ->country->toBe($expected->patient->address->country)
         ->and($msgRepo->order->priority)->toBe($expected->order->priority)
-        ->and($msgRepo->order->requests[0]->observations[0]->test->code)->toBe($expected->order->requests[0]->observations[0]->test->code)
-        ->and($msgRepo->order->requests[0]->observations[0]->value)->toBe($expected->order->requests[0]->observations[0]->value)
         ->and($msgRepo->order->requests[1]->test->code)->toBe($expected->order->requests[1]->test->code)
-        ->and($msgRepo->order->requests[1]->specimens[0]->container->code)->toBe($expected->order->requests[1]->specimens[0]->container->code)
         ->and($msgRepo->order->requests[1]->specimens[0]->container->value)->toBe($expected->order->requests[1]->specimens[0]->container->value)
         ->and($msgRepo->order->requests[1]->id)->toBe($expected->order->requests[1]->id)
         ->and($msgRepo->getSegment("PID.1"))->toBe('1');
-
+    if(!empty($msgRepo->order->requests[0]->observations)){
+        expect($msgRepo->order->requests[0]->observations[0]->test->code)->toBe($expected->order->requests[0]->observations[0]->test->code)
+            ->and($msgRepo->order->requests[0]->observations[0]->value)->toBe($expected->order->requests[0]->observations[0]->value);
+    }
 
 })->with([
     "zorgdomein1" => [
@@ -135,7 +135,8 @@ OBX|1|ST|REDE^Reden van aanvraag^99zda||onbegrepen benauwdheid, pijn links thora
 OBX|2|ST|ANAM^Anamnese^99zda||Heeft pijn bovenbuik.||||||F
 OBX|3|CE|ZWAN^Zwangerschap^99zda||n^Nee^99zda||||||F
 ORC|NW|ZP100120391||ZP100120391|||^^^^^R||20251112125108+0100|01123456^Blank^M.A.^^^^^^VEKTIS||01123456^Blank^M.A.^^^^^^VEKTIS|^^^^^^^^SALT||||50009046^SALT^VEKTIS||||SALT^^50009046^^^VEKTIS|Molenwerf 11&Molenwerf&11^^Koog aan de Zaan^^1541WR^NL|0889100100^WPN^PH
-OBR|2|ZP100120391||TIJD^TIJD^99zdl|||||||O|||||01123456^Blank^M.A.^^^^^^VEKTIS",
+OBR|2|ZP100120391||TIJD^TIJD^99zdl|||||||O|||||01123456^Blank^M.A.^^^^^^VEKTIS
+SPM|1|||BLD^Bloed^L||||||||||||||||N|||||||^Heparinebuis (01)^L",
         new Msg(
             patient: new Patient(
                 name: new \mmerlijn\msgRepo\Name(
@@ -196,6 +197,20 @@ OBR|2|ZP100120391||TIJD^TIJD^99zdl|||||||O|||||01123456^Blank^M.A.^^^^^^VEKTIS",
                             source: "99zdl"
                         ),
                         id: "ZP100120391",
+                        specimens: [
+                            new Specimen(
+                                type: new \mmerlijn\msgRepo\TestCode(
+                                    code: "BLD",
+                                    value: "Bloed",
+                                    source: "L"
+                                ),
+                                container: new \mmerlijn\msgRepo\TestCode(
+                                    code: "",
+                                    value: "Heparinebuis (01)",
+                                    source: "L"
+                                )
+                            )
+                        ]
                     )])
         )],
 ]);

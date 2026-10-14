@@ -79,7 +79,7 @@ it('create hl7', function () {
     $out = $hl7->setDatetimeFormat("YmdHis")->write();
     expect($out)
         ->toBe('MSH|^~\&|agendasalt|SALT|Mirth|Test|20231211110000||ORM^001^ORM_001|123|P|2.5|||||NLD|8859/1' . chr(13) .
-            'PID|1||123456782^^^NLMINBIZA^NNNLD~1234^^^ZorgDomein^VN||de Groot&de&Groot^A^^^^^L||20000101|M|||Schoonstraat 38 a&Schoonstraat&38^a^Amsterdam^^1000CC^NL||06 1234 5678^PRN^CP~^NET^Internet^test@mail.com||||||||||||||||||Y|NNNLD' . chr(13) .
+            'PID|1||123456782^^^NLMINBIZA^NNNLD~1234^^^ZorgDomein^VN||de Groot&de&Groot^A^^^^^L||20000101|M|||Schoonstraat 38 a&Schoonstraat&38^a^Amsterdam^^1000CC^NL^M||06 1234 5678^PRN^CP~^NET^Internet^test@mail.com||||||||||||||||||Y|NNNLD' . chr(13) .
             'PV1|1|O||^Test|||||||||||||||||||||||||||||||||||||||||||||||V' . chr(13) .
             'PV2|||LABEDG001^laboratorium^99zda' . chr(13) .
             'IN1|1|^null|1234^^^VEKTIS^UZOVI|||||||||||||||||||||||||||||||||123456789' . chr(13) .
