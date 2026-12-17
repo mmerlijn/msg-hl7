@@ -190,7 +190,7 @@ class PID extends Segment implements SegmentInterface
                     postcode: $this->getData(11, 1, 4),
                     city: $this->getData(11, 1, 2),
                     street: $this->getData(11, 1, 0, 1),
-                    building: $this->getData(11, 1, 0, 2) . $this->getData(11, 1, 1),
+                    building: $this->getData(11, 1, 0, 2) ."-". $this->getData(11, 1, 1),
                     country: $this->getData(11, 1, 5),
                     type: AddressTypeEnum::set($this->getData(11, 1, 6)),
                 ));
